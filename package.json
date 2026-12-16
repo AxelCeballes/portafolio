@@ -1,25 +1,24 @@
 {
-  "name": "axel-ceballes-portfolio",
-  "private": true,
-  "version": "2.0.0",
-  "description": "Portafolio profesional de Axel Omar Ceballes — Desarrollador Web Full Stack",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview --port 4173"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.1.11",
-    "@vitejs/plugin-react": "^4.3.4",
-    "tailwindcss": "^4.1.11",
-    "vite": "^5.4.19"
-  }
+ "name": "axl-portfolio",
+ "private": true,
+ "version": "1.0.0",
+ "type": "module",
+ "scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "preview": "vite preview"
+ },
+ "dependencies": {
+  "lucide-react": "^0.453.0",
+  "react": "^18.3.1",
+  "react-dom": "^18.3.1",
+  "framer-motion": "^11.11.17"
+ },
+ "devDependencies": {
+  "@vitejs/plugin-react": "^4.3.3",
+  "autoprefixer": "^10.4.20",
+  "postcss": "^8.4.47",
+  "tailwindcss": "^3.4.14",
+  "vite": "^5.4.10"
+ }
 }
