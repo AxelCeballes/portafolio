@@ -22,12 +22,43 @@ function Magnetic({ children, className = '' }) {
       onMouseLeave={() => { x.set(0); y.set(0) }}>{children}</motion.div>
   )
 }
-const Btn = ({ href, children, solid }) => (
-  <Magnetic><a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"
-    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm border transition-colors ${solid ? 'bg-bone text-ink border-bone' : 'border-bone/10 hover:bg-bone hover:text-ink'}`}>{children}</a></Magnetic>
+const Btn = ({ href, children, solid, className = '' }) => (
+  <Magnetic>
+    <motion.a
+      href={href}
+      target={href.startsWith('http') ? '_blank' : undefined}
+      rel="noopener noreferrer"
+      whileHover={{ y: -2, scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold tracking-[-0.01em] transition-colors duration-200 sm:text-[15px] ${solid
+        ? 'border-bone bg-bone text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,0.35)] hover:opacity-90'
+        : 'border-bone/15 bg-transparent text-bone hover:bg-bone hover:text-ink'} ${className}`}
+    >
+      {children}
+    </motion.a>
+  </Magnetic>
 )
-const Icon = ({ href, label, children }) => (
-  <Magnetic><a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-10 h-10 grid place-items-center rounded-full border border-bone/10 hover:bg-bone hover:text-ink transition-colors">{children}</a></Magnetic>
+
+const iconStyles = {
+  github: 'hover:bg-[#24292e] hover:text-white hover:border-[#24292e] dark:hover:bg-[#f6f8fa] dark:hover:text-[#24292e] dark:hover:border-[#f6f8fa]',
+  linkedin: 'hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]',
+  neutral: 'hover:bg-bone hover:text-ink hover:border-bone',
+}
+
+const Icon = ({ href, label, children, brand = 'neutral', size = 'md' }) => (
+  <Magnetic>
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      whileHover={{ y: -2, scale: 1.06 }}
+      whileTap={{ scale: 0.96 }}
+      className={`grid place-items-center rounded-full border border-bone/15 bg-s1/70 text-bone transition-colors duration-200 ${size === 'lg' ? 'h-12 w-12' : 'h-10 w-10'} ${iconStyles[brand] || iconStyles.neutral}`}
+    >
+      {children}
+    </motion.a>
+  </Magnetic>
 )
 function CopyBtn() {
   const [ok, setOk] = useState(false)
@@ -78,7 +109,7 @@ function Nav() {
         <ul className="hidden md:flex gap-7 text-sm text-ash">{NAV.map(([n, h]) => <li key={h}><a className="hover:text-bone transition-colors" href={h}>{n}</a></li>)}</ul>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <div className="hidden sm:flex gap-2"><Icon href={LINKS.github} label="GitHub"><Github size={16} /></Icon><Icon href={LINKS.linkedin} label="LinkedIn"><Linkedin size={16} /></Icon><Icon href={LINKS.alastack} label="Alastack"><ExternalLink size={16} /></Icon></div>
+          <div className="hidden sm:flex gap-2"><Icon href={LINKS.github} label="GitHub" brand="github"><Github size={16} /></Icon><Icon href={LINKS.linkedin} label="LinkedIn" brand="linkedin"><Linkedin size={16} /></Icon><Icon href={LINKS.alastack} label="Alastack" brand="neutral"><ExternalLink size={16} /></Icon></div>
           <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menú" aria-expanded={open}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </nav>
@@ -90,22 +121,82 @@ function Nav() {
 function Hero() {
   const word = 'AXEL CEBALLES'.split('')
   return (
-    <section id="top" className="min-h-screen flex flex-col items-center justify-center text-center px-5 pt-14 relative overflow-hidden">
+    <section id="top" className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 pb-16 pt-24 text-center">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(var(--bone)/0.06),transparent_60%)]" />
-      <motion.p initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="font-mono text-[11px] sm:text-xs border border-bone/10 rounded-full px-4 py-1.5 mb-6 flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-bone animate-pulse" />BUENOS AIRES · AVAILABLE FOR PROJECTS
+      <div className="absolute inset-x-0 top-24 -z-10 mx-auto h-56 max-w-3xl rounded-full bg-bone/[0.03] blur-3xl" />
+
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25, duration: 0.7, ease }}
+        className="mb-7 text-[11px] font-semibold uppercase tracking-[0.28em] text-ash sm:text-xs"
+      >
+        Buenos Aires, Argentina
       </motion.p>
+
       <h1 className="font-display text-[clamp(4.5rem,17vw,15rem)] leading-[.85] flex flex-wrap justify-center" aria-label="Axel Ceballes">
         {word.map((l, i) => (
-          <motion.span key={i} aria-hidden="true" initial={{ opacity: 0, filter: 'blur(20px)', y: 60 }} animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-            transition={{ delay: 0.3 + i * 0.05, duration: 0.8, ease }} whileHover={{ y: -14 }} className={`inline-block ${i > 4 ? 'outline-text' : ''}`}>{l === ' ' ? '\u00A0\u00A0' : l}</motion.span>
+          <motion.span
+            key={i}
+            aria-hidden="true"
+            initial={{ opacity: 0, filter: 'blur(20px)', y: 60 }}
+            animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+            transition={{ delay: 0.3 + i * 0.05, duration: 0.8, ease }}
+            whileHover={{ y: -14 }}
+            className={`inline-block ${i > 4 ? 'outline-text' : ''}`}
+          >
+            {l === ' ' ? '\u00A0\u00A0' : l}
+          </motion.span>
         ))}
       </h1>
-      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="font-mono text-xs sm:text-sm text-ash mt-6">Full Stack · Ciberseguridad · Automatización IA · Content & Video</motion.p>
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }} className="flex flex-wrap justify-center items-center gap-3 mt-8">
-        <Btn href="#proyectos" solid>Ver Proyectos</Btn><Btn href="#contacto">Contactar</Btn>
-        <Icon href={LINKS.github} label="GitHub"><Github size={16} /></Icon><Icon href={LINKS.linkedin} label="LinkedIn"><Linkedin size={16} /></Icon><Icon href={LINKS.alastack} label="Alastack"><ExternalLink size={16} /></Icon>
+
+      <motion.p
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.05, duration: 0.7, ease }}
+        className="mt-7 max-w-3xl text-base leading-relaxed text-ash sm:text-lg"
+      >
+        <span className="font-medium text-bone">Full Stack Developer</span>
+        <span className="mx-2 text-bone/30">/</span>
+        Ciberseguridad
+        <span className="mx-2 text-bone/30">/</span>
+        Automatización &amp; IA
+        <span className="mx-2 text-bone/30">/</span>
+        Contenido &amp; Video
+      </motion.p>
+
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.25, duration: 0.7, ease }}
+        className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
+      >
+        <Btn href="#proyectos" solid>
+          Ver proyectos
+          <ArrowUpRight size={16} />
+        </Btn>
+        <Btn href="#contacto">
+          <Mail size={16} />
+          Contactar
+        </Btn>
+        <div className="mx-1 hidden h-8 w-px bg-bone/10 sm:block" aria-hidden="true" />
+        <div className="flex items-center gap-2">
+          <Icon href={LINKS.github} label="GitHub" brand="github" size="lg"><Github size={20} /></Icon>
+          <Icon href={LINKS.linkedin} label="LinkedIn" brand="linkedin" size="lg"><Linkedin size={20} /></Icon>
+          <Icon href={LINKS.alastack} label="Alastack" brand="neutral" size="lg"><ExternalLink size={20} /></Icon>
+        </div>
       </motion.div>
+
+      <motion.a
+        href="#proyectos"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.7, duration: 0.8 }}
+        className="mt-14 inline-flex items-center gap-2 text-sm text-ash transition-colors hover:text-bone"
+      >
+        <span className="h-px w-8 bg-bone/25" />
+        Scroll para ver proyectos
+      </motion.a>
     </section>
   )
 }
@@ -121,47 +212,46 @@ const Marquees = () => <div className="border-y border-bone/10"><Row items={ROW1
 
 function ProjectCard({ p }) {
   return (
-    <article className="group relative flex h-full min-h-[340px] w-[290px] shrink-0 flex-col overflow-hidden rounded-2xl border border-bone/10 bg-s1 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-bone/30 hover:shadow-[0_18px_50px_-24px_rgba(0,0,0,0.25)] sm:w-[340px]">
+    <motion.article
+      whileHover={{ y: -6 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+      className="group relative flex h-full min-h-[340px] w-[290px] shrink-0 flex-col overflow-hidden rounded-2xl border border-bone/10 bg-s1 p-5 hover:border-bone/25 hover:shadow-[0_20px_55px_-28px_rgba(0,0,0,0.28)] sm:w-[340px]"
+    >
       <div className="glow pointer-events-none absolute inset-0 rounded-2xl" />
       <div className="relative overflow-hidden rounded-xl border border-bone/10 bg-ink">
         <Preview type={p.prev} />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       </div>
-      <div className="relative mt-4 flex items-center justify-between gap-3">
-        <span className="font-mono text-[11px] text-ash">{p.cat}</span>
-        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-bone/80">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          {p.demo || p.demo2 ? 'LIVE' : 'PROJECT'}
-        </span>
-      </div>
-      <h3 className="relative mt-2 font-display text-4xl leading-none text-bone">{p.name}</h3>
-      <p className="relative mt-2 flex-1 text-sm leading-relaxed text-ash">{p.desc}</p>
+
+      <h3 className="relative mt-5 font-display text-4xl leading-none text-bone">{p.name}</h3>
+      <p className="relative mt-3 flex-1 text-sm leading-relaxed text-ash">{p.desc}</p>
+
       <ul className="relative mt-4 flex flex-wrap gap-1.5">
         {p.tech.map((t) => (
-          <li key={t} className="rounded-full border border-bone/10 bg-ink px-2 py-0.5 font-mono text-[10px] text-ash">{t}</li>
+          <li key={t} className="rounded-full border border-bone/10 bg-ink/60 px-2.5 py-1 font-mono text-[10px] text-ash">
+            {t}
+          </li>
         ))}
       </ul>
-      <div className="relative mt-4 flex flex-wrap gap-2 text-sm">
+
+      <div className="relative mt-5 flex flex-wrap gap-2 text-sm">
         {p.demo && (
-          <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-bone px-3 py-1.5 text-ink transition-transform duration-200 hover:scale-[1.03]">
-            <ArrowUpRight size={14} />Demo
+          <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-bone px-4 py-2 font-medium text-ink transition-transform duration-200 hover:scale-[1.03]">
+            <ArrowUpRight size={14} />Ver demo
           </a>
         )}
         {p.demo2 && (
-          <a href={p.demo2} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-bone px-3 py-1.5 text-ink transition-transform duration-200 hover:scale-[1.03]">
+          <a href={p.demo2} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-bone/15 px-4 py-2 font-medium text-bone transition-colors duration-200 hover:bg-bone hover:text-ink">
             <ArrowUpRight size={14} />S.I.T.E.C.
           </a>
         )}
         {!p.nogit && (
-          <a href={LINKS.repos} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-bone/10 px-3 py-1.5 text-bone transition-colors duration-200 hover:bg-bone hover:text-ink">
-            <Github size={14} />GitHub
+          <a href={LINKS.repos} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-bone/15 px-4 py-2 font-medium text-bone transition-colors duration-200 hover:bg-bone hover:text-ink">
+            <Github size={14} />Código
           </a>
         )}
-        {p.nogit && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-bone/10 px-3 py-1.5 text-ash">Case study / Social</span>
-        )}
       </div>
-    </article>
+    </motion.article>
   )
 }
 
@@ -174,32 +264,46 @@ function Projects() {
   const isPaused = paused || hovered
 
   return (
-    <section id="proyectos" className="mx-auto max-w-7xl px-5 py-28">
-      <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <section id="proyectos" className="mx-auto max-w-7xl px-5 pb-24 pt-20 sm:pt-24">
+      <Reveal className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="mb-2 font-mono text-xs text-ash">// SELECTED WORK</p>
-          <div className="flex flex-wrap items-end gap-4">
-            <h2 className="font-display text-[clamp(3.5rem,11vw,9rem)] leading-[.85] text-bone">Proyectos</h2>
-            <a href={LINKS.repos} target="_blank" rel="noopener noreferrer" className="mb-3 inline-flex items-center gap-2 rounded-full bg-bone px-5 py-2.5 text-sm font-medium text-ink transition-transform duration-200 hover:scale-[1.02]">
-              Ver repositorios <ArrowUpRight size={15} />
-            </a>
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-ash">Trabajo seleccionado</p>
+          <div className="flex flex-wrap items-end gap-4 sm:gap-6">
+            <h2 className="font-display text-[clamp(4rem,12vw,10rem)] leading-[.82] text-bone">Proyectos</h2>
+            <motion.a
+              href={LINKS.repos}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="mb-3 inline-flex items-center gap-2 rounded-full border border-bone bg-bone px-5 py-3 text-sm font-semibold text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,0.35)] transition-colors hover:opacity-90"
+            >
+              Ver repositorios <ArrowUpRight size={16} />
+            </motion.a>
           </div>
         </div>
-        <p className="max-w-md font-mono text-xs leading-relaxed text-ash sm:text-sm">
-          Web, SaaS, automatización y contenido. Carrusel continuo con pausa para explorar cada demo.
+        <p className="max-w-md text-sm leading-relaxed text-ash sm:text-base">
+          Productos web, SaaS, automatizaciones y contenido real. Explorá cada proyecto y abrí la demo o el código.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="mb-8 flex flex-wrap gap-2">
+      <Reveal className="mb-8 flex flex-wrap gap-2" delay={0.05}>
         {FILTERS.map((x) => (
-          <button key={x} onClick={() => setF(x)} aria-pressed={f === x} className="relative rounded-full border border-bone/10 px-4 py-1.5 text-sm text-ash transition-colors hover:text-bone">
+          <motion.button
+            key={x}
+            onClick={() => setF(x)}
+            aria-pressed={f === x}
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            className="relative rounded-full border border-bone/10 px-4 py-2 text-sm text-ash transition-colors hover:border-bone/25 hover:text-bone"
+          >
             {f === x && <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-bone" />}
             <span className={`relative ${f === x ? 'font-medium text-ink' : ''}`}>{x}</span>
-          </button>
+          </motion.button>
         ))}
-      </div>
+      </Reveal>
 
-      <div className="relative">
+      <Reveal className="relative" delay={0.1}>
         <div className="overflow-hidden rounded-[2rem] border border-bone/10 bg-ink/40 py-4">
           <div
             className="projects-marquee flex w-max gap-4 px-4"
@@ -225,7 +329,7 @@ function Projects() {
         >
           {paused ? <Play size={20} fill="currentColor" /> : <Pause size={20} fill="currentColor" />}
         </button>
-      </div>
+      </Reveal>
 
       <p className="mt-5 font-mono text-[11px] text-ash">
         {paused ? 'Carrusel en pausa.' : 'Carrusel en movimiento.'} También podés hoverear para pausar y abrir cada demo o repositorio.
