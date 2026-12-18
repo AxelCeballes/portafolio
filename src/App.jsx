@@ -13,6 +13,7 @@ import BrowserWindow from './components/BrowserWindow.jsx'
 import SpectralDrape from './components/SpectralDrape.jsx'
 import NowPlaying from './components/NowPlaying.jsx'
 import FileTree from './components/FileTree.jsx'
+import IconCloud from './components/IconCloud.jsx'
 
 const ease = [0.22, 1, 0.36, 1]
 const CV_URL = '/cv/CV-Axel-Omar-Ceballes.pdf'
@@ -445,6 +446,24 @@ export default function App() {
                   { label: 'Edición de video', note: 'Piezas digitales' },
                 ]}
               />
+            </Reveal>
+
+            <Reveal className="mt-14 border-t border-[#242428] pt-10">
+              <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+                <div className="min-w-0">
+                  <p className="section-label">Tecnologías</p>
+                  <h3 className="mt-4 font-display text-3xl font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[#F4F4F2] sm:text-4xl">
+                    Stack en órbita.
+                  </h3>
+                  <p className="mt-4 max-w-md text-sm leading-7 text-[#9E9EA4]">
+                    JavaScript, React, Node.js, Express, MongoDB, Tailwind, Vite, Git, GitHub, Docker, Vercel, n8n y Linux.
+                    Arrastrá para girar la nube o tocá un ícono para enfocarlo.
+                  </p>
+                </div>
+                <div className="flex min-w-0 justify-center overflow-hidden border border-[#242428] bg-[#0B0B0C] p-4 sm:p-6">
+                  <IconCloud />
+                </div>
+              </div>
             </Reveal>
           </div>
         </section>
