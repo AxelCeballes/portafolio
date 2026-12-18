@@ -5,7 +5,7 @@ import Signature from './components/Signature.jsx'
 const EMAIL = 'axelceballes9@gmail.com'
 
 function BrandLogo({ className = '' }) {
-  return <img src="/logo-web.webp" alt="" className={`object-contain ${className}`} />
+  return <img src="/logo.png" alt="" className={`rounded-full object-cover ${className}`} />
 }
 
 const LINKS = [
