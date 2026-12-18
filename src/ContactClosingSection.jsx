@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Copy, Github, Globe, Instagram, Linkedin } from 'lucide-react'
+import { ArrowUpRight, Copy, Github, Instagram, Linkedin } from 'lucide-react'
 import Signature from './components/Signature.jsx'
 
 const EMAIL = 'axelceballes9@gmail.com'
+
+function BrandLogo({ className = '' }) {
+  return <img src="/logo-web.webp" alt="" className={`object-contain ${className}`} />
+}
 
 const LINKS = [
   { label: '@AxelCeballes', href: 'https://github.com/AxelCeballes', icon: Github },
   { label: '@alastack', href: 'https://www.instagram.com/alastack/', icon: Instagram },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ceballesaxel79', icon: Linkedin },
-  { label: 'alastack.online', href: 'https://www.alastack.online/', icon: Globe },
+  { label: 'alastack.online', href: 'https://www.alastack.online/', icon: BrandLogo },
 ]
 
 export default function ContactClosingSection() {

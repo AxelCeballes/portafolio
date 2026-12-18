@@ -209,8 +209,9 @@ export default function App() {
 
       <header className="sticky top-0 z-50 border-b border-[#242428] bg-[#0B0B0C]/88 backdrop-blur-md">
         <div className="container-shell flex h-[72px] items-center justify-between gap-4">
-          <a href="#top" className="shrink-0 font-display text-[1.6rem] font-bold uppercase leading-none tracking-[-0.03em] text-[#F4F4F2]" aria-label="Ir al inicio" data-cursor="LINK">
-            AXL<span className="text-[#9E9EA4]">.</span>
+          <a href="#top" className="inline-flex shrink-0 items-center gap-2 font-display text-[1.6rem] font-bold uppercase leading-none tracking-[-0.03em] text-[#F4F4F2]" aria-label="Ir al inicio" data-cursor="LINK">
+            <img src="/logo-web.webp" alt="" className="h-8 w-8 shrink-0 object-contain" aria-hidden="true" />
+            <span>AXL<span className="text-[#9E9EA4]">.</span></span>
           </a>
 
           <nav className="hidden items-center gap-5 lg:flex" aria-label="Principal">
