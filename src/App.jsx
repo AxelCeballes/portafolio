@@ -15,6 +15,7 @@ import NowPlaying from './components/NowPlaying.jsx'
 import FileTree from './components/FileTree.jsx'
 
 const ease = [0.22, 1, 0.36, 1]
+const CV_URL = '/cv/CV-Axel-Omar-Ceballes.pdf'
 
 const Reveal = ({ children, className = '', delay = 0, y = 20 }) => {
   const reduce = useReducedMotion()
@@ -200,8 +201,6 @@ export default function App() {
     setCopied(true)
   }
 
-  const printCV = () => window.print()
-
   return (
     <div className="min-h-screen bg-[#0B0B0C] text-[#F4F4F2]">
       <div className="grain" />
@@ -225,9 +224,9 @@ export default function App() {
             <a href={LINKS.alastack} target="_blank" rel="noreferrer" className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[#9E9EA4] transition hover:text-[#F4F4F2] xl:inline-flex" data-cursor="LINK">
               Alastack ↗
             </a>
-            <button
-              type="button"
-              onClick={printCV}
+            <a
+              href={CV_URL}
+              download
               className="inline-flex h-10 items-center gap-2 border border-[#F4F4F2] bg-[#F4F4F2] px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#0B0B0C] transition hover:bg-[#D4D4D8] sm:px-4"
               data-cursor="CV"
               data-magnetic
@@ -235,7 +234,7 @@ export default function App() {
               <span className="hidden sm:inline">Descargar CV</span>
               <span className="sm:hidden">CV PDF</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
+            </a>
             <button
               type="button"
               className="inline-flex h-10 w-10 items-center justify-center border border-[#242428] text-[#F4F4F2] transition hover:border-[#D4D4D8] lg:hidden"
@@ -307,10 +306,10 @@ export default function App() {
                   Ver proyectos
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <button type="button" onClick={printCV} className="inline-flex h-12 items-center gap-3 border border-[#242428] px-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F4F4F2] transition hover:border-[#D4D4D8] hover:text-white" data-magnetic data-cursor="CV">
+                <a href={CV_URL} download className="inline-flex h-12 items-center gap-3 border border-[#242428] px-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F4F4F2] transition hover:border-[#D4D4D8] hover:text-white" data-magnetic data-cursor="CV">
                   Descargar CV
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                </a>
               </Reveal>
             </div>
 
@@ -471,16 +470,16 @@ export default function App() {
                   </p>
 
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <button
-                      type="button"
-                      onClick={printCV}
-                      className="no-print inline-flex h-12 items-center gap-3 border border-[#F4F4F2] bg-[#F4F4F2] px-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B0B0C] transition hover:bg-[#D4D4D8]"
+                    <a
+                      href={CV_URL}
+                      download
+                      className="inline-flex h-12 items-center gap-3 border border-[#F4F4F2] bg-[#F4F4F2] px-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B0B0C] transition hover:bg-[#D4D4D8]"
                       data-cursor="CV"
                       data-magnetic
                     >
                       Descargar CV
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                    </a>
                     <button
                       type="button"
                       onClick={handleCopy}
@@ -515,9 +514,6 @@ export default function App() {
               <Reveal className="min-w-0">
                 <FileTree
                   title="axel-ceballes / perfil"
-                  onFileAction={(node) => {
-                    if (node.action === 'download-cv') printCV()
-                  }}
                   data={[
                     {
                       name: 'axel-ceballes',
@@ -527,7 +523,7 @@ export default function App() {
                           name: 'cv',
                           type: 'folder',
                           children: [
-                            { name: 'CV-Axel-Omar-Ceballes.pdf', type: 'file', action: 'download-cv', note: 'Descarga directa' },
+                            { name: 'CV-Axel-Omar-Ceballes.pdf', type: 'file', href: CV_URL, download: true, note: 'Descarga directa' },
                           ],
                         },
                         {

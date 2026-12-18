@@ -63,6 +63,7 @@ function TreeRow({ node, depth, defaultOpen, onFileAction }) {
         href: node.href,
         target: node.href.startsWith('mailto:') ? undefined : node.external ? '_blank' : undefined,
         rel: node.external ? 'noreferrer' : undefined,
+        download: node.download ? (node.download === true ? node.name : node.download) : undefined,
       }
     : {
         type: 'button',
