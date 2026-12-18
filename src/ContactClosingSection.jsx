@@ -1,120 +1,102 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, Copy, Github, Globe, Instagram, Linkedin } from 'lucide-react';
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Copy, Github, Globe, Instagram, Linkedin } from 'lucide-react'
+import Signature from './components/Signature.jsx'
 
-const EMAIL = 'axelceballes9@gmail.com';
+const EMAIL = 'axelceballes9@gmail.com'
 
 const LINKS = [
-  {
-    label: 'AxelCeballes',
-    href: 'https://github.com/AxelCeballes',
-    icon: Github,
-  },
-  {
-    label: 'Axel Ceballes',
-    href: 'https://www.linkedin.com/in/ceballesaxel79',
-    icon: Linkedin,
-  },
-  {
-    label: 'alastack.online',
-    href: 'https://www.alastack.online/',
-    icon: Globe,
-  },
-  {
-    label: '@alastack',
-    href: 'https://www.instagram.com/alastack/',
-    icon: Instagram,
-  },
-];
+  { label: '@AxelCeballes', href: 'https://github.com/AxelCeballes', icon: Github },
+  { label: '@alastack', href: 'https://www.instagram.com/alastack/', icon: Instagram },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ceballesaxel79', icon: Linkedin },
+  { label: 'alastack.online', href: 'https://www.alastack.online/', icon: Globe },
+]
 
 export default function ContactClosingSection() {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    if (!copied) return undefined;
-    const timeout = window.setTimeout(() => setCopied(false), 1600);
-    return () => window.clearTimeout(timeout);
-  }, [copied]);
+    if (!copied) return undefined
+    const timeout = window.setTimeout(() => setCopied(false), 1600)
+    return () => window.clearTimeout(timeout)
+  }, [copied])
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
+      await navigator.clipboard.writeText(EMAIL)
     } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = EMAIL;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'absolute';
-      textarea.style.left = '-9999px';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      setCopied(true);
+      const textarea = document.createElement('textarea')
+      textarea.value = EMAIL
+      textarea.setAttribute('readonly', '')
+      textarea.style.position = 'absolute'
+      textarea.style.left = '-9999px'
+      document.body.appendChild(textarea)
+      textarea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textarea)
     }
-  };
+    setCopied(true)
+  }
 
   return (
-    <section id="contacto" className="w-full bg-ink px-6 py-10 text-bone sm:px-10 sm:py-14 lg:px-16 lg:py-16">
-      <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-12 sm:gap-16 lg:gap-20">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-          <p className="max-w-xl text-2xl font-medium leading-tight tracking-[-0.02em] text-bone sm:text-3xl lg:text-[2.1rem]">
-            Building something? Let&apos;s talk.
-          </p>
+    <section id="contacto" className="relative overflow-hidden border-t border-[#242428] bg-[#0B0B0C] py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#9E9EA4]">
+          05 / Contacto
+        </p>
 
-          <div className="flex flex-wrap gap-3 lg:max-w-[52rem] lg:justify-end">
-            {LINKS.map(({ label, href, icon: Icon }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex items-center gap-2 rounded-full border border-bone/10 bg-s1 px-4 py-2.5 text-sm font-medium text-bone transition-colors duration-200 hover:bg-s2"
-              >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{label}</span>
-              </a>
-            ))}
-          </div>
-        </div>
+        <h2 className="mt-6 font-display text-[clamp(2.8rem,8.5vw,8rem)] font-bold uppercase leading-[0.88] tracking-[-0.05em] text-[#F4F4F2]">
+          ¿Armamos<br />algo? Hablemos.
+        </h2>
+        <p className="mt-6 max-w-2xl text-base leading-7 text-[#9E9EA4] sm:text-lg">
+          Disponible para oportunidades en desarrollo web, soporte IT y proyectos digitales.
+        </p>
 
-        <div className="min-w-0">
-          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span
-              className={`text-sm font-medium transition-opacity duration-200 ${
-                copied ? 'text-bone opacity-100' : 'text-ash opacity-100'
-              }`}
-              aria-live="polite"
-            >
-              {copied ? 'Copied!' : 'Click to copy'}
-            </span>
-
+        <div className="mt-9 flex flex-wrap items-center gap-2.5">
+          {LINKS.map(({ label, href, icon: Icon }) => (
             <a
-              href={`mailto:${EMAIL}`}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-ash transition-colors duration-200 hover:text-bone"
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 border border-[#242428] px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9E9EA4] transition duration-300 hover:border-[#F4F4F2] hover:text-[#F4F4F2]"
+              data-cursor="LINK"
             >
-              Send email
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {label}
             </a>
-          </div>
-
+          ))}
           <button
             type="button"
             onClick={handleCopy}
-            className="group block w-full min-w-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-bone focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
-            aria-label={`Copiar correo ${EMAIL}`}
-            title="Copiar correo"
+            className="inline-flex items-center gap-2 border border-[#242428] px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9E9EA4] transition duration-300 hover:border-[#F4F4F2] hover:text-[#F4F4F2]"
+            aria-label="Copiar email"
+            aria-live="polite"
+            data-cursor="LINK"
           >
-            <span className="block max-w-full text-[clamp(2.4rem,8.5vw,8.8rem)] font-semibold leading-[0.9] tracking-[-0.05em] text-bone">
-              <span className="block [overflow-wrap:anywhere]">axelceballes9@</span>
-              <span className="block [overflow-wrap:anywhere]">gmail.com</span>
-            </span>
-            <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ash transition-colors duration-200 group-hover:text-bone">
-              <Copy className="h-4 w-4" aria-hidden="true" />
-              <span>{copied ? 'Email copied to clipboard' : EMAIL}</span>
-            </span>
+            <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {copied ? 'Email copiado' : 'Copiar email'}
           </button>
+        </div>
+
+        <a
+          href={`mailto:${EMAIL}`}
+          className="group mt-14 block break-all font-display text-[clamp(2rem,10vw,8rem)] font-bold lowercase leading-[0.92] tracking-[-0.06em] text-[#F4F4F2] transition hover:text-white"
+          aria-label={`Enviar correo a ${EMAIL}`}
+          data-cursor="EMAIL"
+        >
+          <span className="block">axelceballes9@</span>
+          <span className="block">gmail.com</span>
+          <ArrowUpRight className="ml-2 inline-block h-[0.45em] w-[0.45em] transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
+        </a>
+
+        <div className="mt-16 flex flex-col gap-8 border-t border-[#242428] pt-10 sm:flex-row sm:items-end sm:justify-between">
+          <Signature />
+          <p className="max-w-sm font-mono text-[10px] uppercase leading-5 tracking-[0.16em] text-[#666] sm:text-right">
+            Merlo, Buenos Aires, Argentina.<br />
+            Disponible para trabajo remoto e híbrido.
+          </p>
         </div>
       </div>
     </section>
-  );
+  )
 }
